@@ -17,3 +17,26 @@
 3. **Limitaciones en la referencia de elementos de la página:** Kraken puede carecer de facilidades para referenciar elementos específicos de la página, lo que puede dificultar la escritura de pruebas precisas y mantenibles en ciertos casos.
 
 4. **Falta de documentación detallada:** Debido a que Kraken es un proyecto más pequeño en comparación con otras herramientas de pruebas E2E, experimenta una falta de documentación exhaustiva, lo que puede dificultar la resolución de problemas y el aprendizaje autodidacta para los usuarios nuevos.
+
+
+## Cypress 
+Pros y contras de hacer pruebas con Cypress
+Pros:
+ * Facilidad de uso:
+   * Documentación completa y accesible.
+   * Sin necesidad de configuraciones complejas.
+   * Acceso directo a elementos del DOM.
+ * Enfoque en la experiencia del usuario:
+   * Permite probar flujos de usuario completos (end-to-end).
+   * Ofrece herramientas de depuración intuitivas.
+   * Facilita la creación de escenarios complejos con librerías.
+Contras:
+ * Sensibilidad a cambios:
+   * Las pruebas pueden fallar fácilmente si cambia la estructura del DOM.
+   * Requiere un mantenimiento constante.
+ * Limitaciones:
+   * No permite pruebas en múltiples pestañas.
+   * No es compatible con todas las plataformas (móviles).
+   * Requiere inicio de sesión en cada prueba, lo que puede generar bloqueos.
+En resumen
+Cypress es una herramienta poderosa para realizar pruebas de UI, pero es importante considerar sus limitaciones antes de implementarla. Su facilidad de uso y enfoque en la experiencia del usuario la convierten en una opción atractiva, pero la sensibilidad a cambios y las limitaciones técnicas pueden ser un factor determinante.
