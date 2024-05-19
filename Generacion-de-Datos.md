@@ -3,7 +3,42 @@
 Para las pruebas de Ghost, hemos implementado tres estrategias distintas de generación de datos: mediante pool de datos a priori, genración pseudo aleatoria dinámica, y aleatoria. A continuación, se detallan estas estrategias y su integración en los escenarios de pruebas.
 
 ## Pool de Datos A Priori
+Para los escenarios que requerían datos predefinidos, se generó una pool de datos de antemano. En algunas pruebas, los datos se quemaron directamente en los archivos de prueba, mientras que en otros casos se definieron en un archivo .csv, completado con Mockaroo. El dataset se puede encontrar en el siguiente enlace: [Mockaroo Dataset](https://api.mockaroo.com/api/4eed22d0?count=100&key=343b9010).
 
+Para manejar los datos del .csv en Cypress, se instaló la librería "paparse" para convertir la información del .csv a un formato utilizable por Cypress. Para ello, se creó un comando llamado `readCsv` que traduce el .csv y permite leer los datos en Cypress:
+
+```
+  Cypress.Commands.add('readCsv', (filePath) => {
+    return cy.readFile(filePath).then((csvString) => {
+      return new Cypress.Promise((resolve) => {
+        Papa.parse(csvString, {
+          header: true,
+          complete: (results) => {
+            resolve(results.data);
+          }
+        });
+      });
+    });
+  });
+```
+Para leer los datos del .csv, primero utilizamos el comando creado para leer el archivo. Luego, verificamos que los datos se hayan cargado correctamente asegurándonos de que la fila 1 contiene la propiedad `contenido_valido`. Una vez confirmada la existencia de la propiedad, continuamos con la prueba y accedemos al valor del campo correspondiente.
+```
+cy.readCsv('./cypress/dataset.csv').then((registro) => {
+  expect(registro[fila]).to.have.property('contenido_valido').that.is.a('string');
+  
+    cy.get('[class*="gh-editor-title ember-text-area gh-input ember-view"]')
+      .type(registro[1].titulo_valido);
+    cy.get('[class*="koenig-editor w-100 flex-grow relative center mb0 mt0 ember-view"]')
+        .type(registro[1].contenido_valido);
+
+    cy.contains('Publish').click();
+    cy.wait(5000);
+    cy.contains('Continue, final review').click();
+    cy.wait(2000);
+    cy.contains('Publish page, right now').click();
+    
+});
+```
 ## Generación Pseudo Aleatoria Dinámica
 Para los escenarios que requerían que los datos tuvieran cierto formato o longitud especifica, o alguna condición que impidiera que se generará de forma totalmente aleatoria, se utilizaron funciones generadoras. 
 
