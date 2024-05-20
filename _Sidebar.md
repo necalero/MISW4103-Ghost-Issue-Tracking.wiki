@@ -10,3 +10,6 @@
 ### Generación de Datos
 * [Generación de Datos](Generacion-de-Datos)
 -----------
+### Escenarios de prueba con generación de datos
+* [Escenarios de prueba con generación de datos](Escenarios-de-prueba-con-generacion-de-datos)
+-----------
